@@ -10,8 +10,8 @@ export const COPILOT_API_BASE_URL = import.meta.env.VITE_COPILOT_API_BASE_URL ||
 
 export const API_ENDPOINTS = {
   HEALTH: '/health',
-  // Axion Ingestion Service currently exposes telemetry, not the legacy /devices API.
-  DEVICES: `${API_BASE_URL}/telemetry`,
+  // Axion Ingestion Service exposes the latest telemetry reading per device.
+  DEVICES: `${API_BASE_URL}/devices`,
   DEVICE_LATEST: (id: string) => `${API_BASE_URL}/devices/${encodeURIComponent(id)}/latest`,
   DEVICE_TRENDS: (id: string, hours: number = 1) => `${API_BASE_URL}/devices/${encodeURIComponent(id)}/trends?hours=${hours}`,
   TOP_ANOMALOUS: `${API_BASE_URL}/devices/top-anomalous`,
