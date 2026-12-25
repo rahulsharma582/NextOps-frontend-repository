@@ -152,3 +152,8 @@ The Dockerfile currently builds the SPA and serves its static output with NGINX.
 ## Maintainer
 
 [rahulsharma582](https://github.com/rahulsharma582) · Frontend Engineering · Cloud-Native Operations UI
+
+
+## CI verification note
+
+The GitHub Actions workflow runs dependency installation, lint reporting, the production Vite build and a Docker image build. The current legacy UI lint step is advisory because the existing source reports React Hooks/compiler and TypeScript lint findings; it remains visible in CI and should be remediated incrementally. The latest CI run completed the production build and Docker image build successfully. This repository remains the frontend tier; backend and database services are separate projects/integrations.
